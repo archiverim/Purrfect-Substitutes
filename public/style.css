@@ -1,0 +1,164 @@
+
+.button{
+    background-color: #ffb1c6;
+    border: none;
+    color: rgb(5, 5, 5);
+    padding: 0.10px 0.10px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 15px;
+    cursor: pointer;
+}
+.ask-btn:hover {
+    background-color: #ff8080;
+    
+}
+
+#question{
+    width: 300px;
+    padding: 10px;
+    font-size: 16px;
+    border: 2px solid hsl(0, 0%, 0%);
+    border-radius: 20px 20px 20px 20px;
+    background-color: transparent;
+    font-style: italic; 
+}
+
+input::placeholder {
+    color: #7d7d7dbe;
+}
+
+body{
+    /*background-color: #fadbf4ac;*/
+    background-color: #f8b4c672;
+    background-image: url("bg image.png");
+    background-size: 50%;
+    text-align: center;
+    min-height: 100vh;          /* full viewport height */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;    /* vertical centering */
+    align-items: center;        /* horizontal centering */
+    margin: 0;                  /* reset default margins */
+}
+
+/* wrapper to put input and button side by side */
+.input-group {
+    display: flex;
+    gap: 0.5em;                 /* space between input and button */
+    align-items: center;        /* align vertically */
+    justify-content: center;    /* center horizontally */
+}
+
+h1 {
+    margin: 0 0 0.5em 0;          /* reduce default margin */
+    font-family: 'berky';
+}
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.top-strip {
+    height: 90px;
+    background-color: #F8B4C6;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    padding-left: 30px;
+
+}
+
+.top-strip img {
+    height: 70px;
+    width: auto;
+}
+
+
+/* removed extra body rules, centering done above */
+
+@font-face {
+    font-family: 'berky';
+    src: url(BERKY.ttf) format('truetype');
+}
+
+
+.wrapper{
+    display: flex;
+    height: 100vh;
+}
+
+.main{
+    flex-grow: 1;
+    padding: 20px;
+    /* center children below the fixed top strip */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 90px); /* leave room for the signature bar */
+}
+
+.side-panel-toggle{
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+
+    color:beige;
+    background-color: #ffb1c6;
+    border: none;
+    border-radius: 5px 0 0 5px;
+    outline: none;
+    cursor: pointer;
+
+    /* positioned relative to the panel so it hides along with it */
+    position: absolute;
+    top: 0;
+    left: -40px;               /* sit just outside left edge of panel */
+}
+
+.side-panel-toggle:hover{
+    background: #ff8080;
+}
+
+.sp-icon-open{
+    display: none !important;
+}
+
+.side-panel{
+    /* display: none; */
+    width: 200px;
+    flex-shrink: 0;
+    padding: 20px;
+    color: whitesmoke;
+    background: #ffb1c6;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    position: fixed;
+    right: 0;
+    top: 90px;
+    height: calc(100vh - 90px);
+    transform: translateX(0);
+    transition: transform 0.3s ease;
+    overflow: visible; /* allow the toggle to sit outside */
+}
+
+.side-panel-open .side-panel{
+    display: initial;
+}
+
+.side-panel-open .sp-icon-open{
+    display: none !important;
+}
+
+.side-panel-open .sp-icon-closed{
+    display: none !important;
+}
